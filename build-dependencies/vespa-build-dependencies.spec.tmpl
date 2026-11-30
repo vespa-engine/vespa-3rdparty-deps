@@ -132,10 +132,10 @@ Requires: vespa-toolset-15-meta
 %if 0%{?el10}
 %global _centos_stream %(grep -qs '^NAME="CentOS Stream"' /etc/os-release && echo 1 || echo 0)
 Requires: cmake >= 3.30.5
-Requires: gcc-toolset-15-gcc-c++
-Requires: gcc-toolset-15-binutils
-Requires: gcc-toolset-15-libatomic-devel
-Requires: vespa-toolset-15-meta
+Requires: gcc-toolset-16-gcc-c++
+Requires: gcc-toolset-16-binutils
+Requires: gcc-toolset-16-libatomic-devel
+Requires: vespa-toolset-16-meta
 Requires: gcc-c++
 Requires: libatomic
 Requires: glibc-langpack-en
@@ -200,6 +200,9 @@ Vespa - The open big data serving engine - build dependencies
 %files
 
 %changelog
+* Sun Nov 29 2026 Arne Juul <arnej@vespa.ai> - 1.23.3
+- Use gcc-toolset-16 on EL10
+
 * Fri Nov 6 2026 Harald Musum <musum@vespa.ai> - 1.23.2
 - Upgrade vespa-mimalloc to 3.6.1
 
