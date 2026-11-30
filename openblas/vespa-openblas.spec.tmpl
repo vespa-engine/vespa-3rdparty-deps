@@ -85,7 +85,7 @@ else
 fi
 
 cmake $wcc -S . -B multithreaded -DUSE_THREAD=1 -DLIBNAMESUFFIX="p" %common_cmake_args
-cmake $wcc -S . -B singlethreaded -DUSE_THREAD=0 -DLIBNAMESUFFIX="" %common_cmake_args
+cmake $wcc -S . -B singlethreaded -DUSE_THREAD=0 -DUSE_LOCKING=1 -DLIBNAMESUFFIX="" %common_cmake_args
 cmake --build multithreaded -j `nproc`
 cmake --build singlethreaded -j `nproc`
 
@@ -118,6 +118,9 @@ ln -s openblas/openblas_config.h %{buildroot}%{_prefix}/include/openblas_config.
 %{_libdir}/pkgconfig
 
 %changelog
+* Mon Nov 30 2026 Tor Egge - 0.3.30-4
+- Build with USE_LOCKING=1
+
 * Thu Sep 10 2026 Arne Juul
 - use ccache if present
 
