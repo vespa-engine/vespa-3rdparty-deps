@@ -4,8 +4,8 @@ TOP = $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
 # Version
 MAJOR=3
 MINOR=5
-PATCH=9
-RELEASE=2
+PATCH=10
+RELEASE=1
 
 # Note:
 #
