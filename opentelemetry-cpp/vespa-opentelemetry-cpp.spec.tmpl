@@ -98,7 +98,7 @@ BuildRequires: abseil-cpp-devel%{?_isa}
 %endif
 
 %if 0%{?_use_vespa_openssl}
-BuildRequires: vespa-openssl-devel%{?_isa} = %{_vespa_openssl_version}
+BuildRequires: vespa-openssl-devel%{?_isa} >= %{_vespa_openssl_version}
 %else
 BuildRequires: openssl-devel%{?_isa}
 %if 0%{?fedora} > 40 && 0%{?fedora} < 45 && ! 0%{?amzn2023} && ! 0%{?amzn2027}
@@ -130,7 +130,7 @@ Requires: abseil-cpp%{?_isa}
 %endif
 
 %if 0%{?_use_vespa_openssl}
-Requires: vespa-openssl%{?_isa} = %{_vespa_openssl_version}
+Requires: vespa-openssl%{?_isa} >= %{_vespa_openssl_version}
 %else
 Requires: openssl%{?_isa}
 %endif
