@@ -208,5 +208,9 @@ CUDA support package for Vespa.
 %endif
 
 %changelog
+* Fri Dec  4 2026 Arne Juul - 4.9.1-1
+- update to 4.9.1: join server loop thread before freeing model on close
+  (fixes use-after-free / abort when a model is closed)
+
 * Thu Jul  3 2025 Arne Juul - 4.1.0.6
 - build both CUDA and non-CUDA from same source
