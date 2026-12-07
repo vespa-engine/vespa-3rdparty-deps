@@ -4,9 +4,9 @@ TOP = $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
 
 # Version
 MAJOR=4
-MINOR=7
-PATCH=10
-RELEASE=3
+MINOR=9
+PATCH=2
+RELEASE=1
 PKGNAME=vespa-jllama
 
 RPMTOPDIR=$(TOP)/rpmbuild
