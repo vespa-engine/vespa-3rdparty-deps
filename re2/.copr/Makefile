@@ -2,8 +2,8 @@
 TOP = $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
 
 # Version
-MAJOR_LONG=2025-11-05
-RELEASE=4
+MAJOR_LONG=2026-12-08
+RELEASE=1
 MAJOR = $(subst -,,$(MAJOR_LONG))
 
 # Note:
