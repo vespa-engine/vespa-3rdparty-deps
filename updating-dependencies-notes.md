@@ -53,8 +53,8 @@ When building a new version of a package, all packages that depend on a pinned v
 
 ## Changing vespa rpm spec to use new 3rd party dependencies
 
-The <code>[dist/vespa.spec.tmpl](https://github.com/vespa-engine/vespa/blob/master/dist/vespa.spec.tmpl)</code> file in the <code>[vespa](https://github.com/vespa-engine/vespa)</code> repo also contains version macros that should be in sync. Don't forget to update <code>_vespa_build_depencencies_version</code> (which is not present as a version macro in vespa-3rdparty-deps repo).
+The <code>[dist/vespa.spec.tmpl](https://github.com/vespa-engine/vespa/blob/master/dist/vespa.spec.tmpl)</code> file in the <code>[vespa](https://github.com/vespa-engine/vespa)</code> repo also contains version macros that should be in sync. Don't forget to update <code>_vespa_build_dependencies_version</code> (which is not present as a version macro in vespa-3rdparty-deps repo).
 
 ## Changing references to vespa rpm spec template in <code>docker-image-dev</code> repo
 
-Various files in the <code>[docker-image-dev](https://github.com/vespa-engine/docker-image-dev)</code> repo contain `VESPA_SRC_REF` with a checksum for a specific git commit in the <code>[vespa](https://github.com/vespa-engine/vespa)</code> repo. The value is used when building vespa build images to download a specific version of <code>vespa.spec.tmpl</code> and use it to get the proper dependencies pre-installed.
+The file <code>build/vespa-src-ref.txt</code> in the <code>[docker-image-dev](https://github.com/vespa-engine/docker-image-dev)</code> repo sets `VESPA_SRC_REF` to a specific git commit in the <code>[vespa](https://github.com/vespa-engine/vespa)</code> repo; the Dockerfiles receive it as a build argument. The value is used when building vespa build images to download a specific version of <code>vespa.spec.tmpl</code> and use it to get the proper dependencies pre-installed.
