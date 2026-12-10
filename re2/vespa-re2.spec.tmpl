@@ -19,6 +19,8 @@
 %global _vespa_icu_version 78.3.0
 
 %global _use_vespa_abseil_cpp 1
+%global _use_vespa_gtest 1
+%global _vespa_gtest_version 1.18.0
 %global _vespa_abseil_excludes |absl_[a-z_0-9]*
 
 # Don't provide shared library or pkgconfig
@@ -57,6 +59,12 @@ BuildRequires: vespa-abseil-cpp-devel = %{_vespa_abseil_cpp_version}
 Requires: vespa-abseil-cpp = %{_vespa_abseil_cpp_version}
 %else
 BuildRequires: abseil-cpp-devel
+%endif
+%if 0%{?_use_vespa_gtest}
+BuildRequires: vespa-gtest-devel = %{_vespa_gtest_version}
+BuildRequires: vespa-gmock-devel = %{_vespa_gtest_version}
+%else
+BuildRequires: gtest-devel
 %endif
 
 BuildRequires: make
@@ -109,9 +117,16 @@ cmake $wcc -S . -B build \
     -DCMAKE_CXX_STANDARD=20 \
     -DBUILD_SHARED_LIBS=ON \
     -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="%{_arch_cmake_options} -g -O3 -DNDEBUG" \
-    -DCMAKE_BUILD_TYPE=RelWithDebInfo
+    -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+    -DRE2_TEST=ON
 
 VERBOSE=1 cmake --build build %{?_smp_mflags}
+
+%check
+# PATH to vespa-cmake etc
+PATH=%{_prefix}/bin:$PATH
+# Build tree uses install RPATH ($ORIGIN), so point at abseil/gtest explicitly
+LD_LIBRARY_PATH=%{_libdir} ctest --test-dir build --output-on-failure %{?_smp_mflags}
 
 %install
 %if 0%{?_devtoolset_enable:1}
@@ -132,6 +147,10 @@ DESTDIR="%{buildroot}" cmake --install build
 %{_libdir}/*.so
 
 %changelog
+* Thu Dec 10 2026 Arne Juul <arnej@vespa.ai> - 20261208-1
+- use 2026-12-08 version
+- build and run unit tests in check phase
+
 * Tue Oct 13 2026 Arne Juul <arnej@vespa.ai> - 20251105-4
 - Upgrade abseil-cpp to 20260817.0
 
