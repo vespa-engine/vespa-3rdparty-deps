@@ -33,7 +33,7 @@
 %global _vespa_openssl_version 3.5.9
 %global _vespa_protobuf_version 7.36.2
 %global _vespa_gbenchmark_version 1.9.5
-%global _vespa_re2_version 20251105
+%global _vespa_re2_version 20261208
 
 %global _use_vespa_gtest 1
 %global _vespa_gtest_excludes |(gtest|gmock)(_main)?
@@ -247,6 +247,9 @@ env DESTDIR=%{buildroot} cmake --install build
 %license LICENSE
 
 %changelog
+* Thu Dec 10 2026 Arne Juul <arnej@vespa.ai> - 1.30.0-3
+- Upgrade re2 to 2026-12-08
+
 * Sun Oct 25 2026 Tor Egge <tegge@vespa.ai> - 1.30.0
 - Bump version to 1.30.0
 

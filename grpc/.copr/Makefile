@@ -6,7 +6,7 @@ TOP = $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
 MAJOR=1
 MINOR=84
 PATCH=1
-RELEASE=2
+RELEASE=3
 
 # The actual name for the generated (base) package
 PKGNAME=vespa-grpc
