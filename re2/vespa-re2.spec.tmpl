@@ -23,6 +23,10 @@
 %global _vespa_gtest_version 1.18.0
 %global _vespa_abseil_excludes |absl_[a-z_0-9]*
 
+%if 0%{?amzn2023}
+%global _cmake_extra_options -DCMAKE_C_COMPILER=gcc14-gcc -DCMAKE_CXX_COMPILER=gcc14-g++
+%endif
+
 # Don't provide shared library or pkgconfig
 %global __provides_exclude ^(lib.*\\.so\\.[0-9]*\\(\\)\\(64bit\\)|pkgconfig\\(.*)$
 
@@ -50,8 +54,13 @@ BuildRequires: vespa-cmake
 Requires: vespa-icu = %{_vespa_icu_version}
 %else
 BuildRequires: libicu-devel
+%if 0%{?amzn2023}
+BuildRequires: gcc14-c++
+BuildRequires: vespa-gcc14-annobin-plugin
+%else
 BuildRequires: gcc
 BuildRequires: gcc-c++
+%endif
 BuildRequires: cmake
 %endif
 %if 0%{?_use_vespa_abseil_cpp}
@@ -118,7 +127,8 @@ cmake $wcc -S . -B build \
     -DBUILD_SHARED_LIBS=ON \
     -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="%{_arch_cmake_options} -g -O3 -DNDEBUG" \
     -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-    -DRE2_TEST=ON
+    -DRE2_TEST=ON \
+    %{?_cmake_extra_options}
 
 VERBOSE=1 cmake --build build %{?_smp_mflags}
 
