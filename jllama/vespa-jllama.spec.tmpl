@@ -162,11 +162,13 @@ VERBOSE=1 cmake --build build --config RelWithDebInfo -j 4
 
 %if 0%{?_enable_cuda}
 
+# llama.cpp gets machine code for T4, A100, L4 / L40S and Blackwell RTX PRO.
+# The entries without a suffix also embed PTX, which the driver can compile for newer GPUs.
 cmake -S . -B build-cuda %{shrink:%{_common_cmake_options}} \
     -DGGML_CUDA=ON \
     -DCMAKE_C_FLAGS_RELWITHDEBINFO="-g -O3 -DNDEBUG" \
     -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-g -O3 -DNDEBUG" \
-    -DCMAKE_CUDA_ARCHITECTURES="75;80;89" \
+    -DCMAKE_CUDA_ARCHITECTURES="75;80;89;120a-real" \
     -DCMAKE_CUDA_FLAGS="--std c++20 --jobserver"
 
 VERBOSE=1 cmake --build build-cuda -j 4

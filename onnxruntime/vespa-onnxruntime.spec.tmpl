@@ -180,10 +180,13 @@ source %{_devtoolset_enable}
 PATH=%{_prefix}/bin:$PATH
 %if 0%{?_enable_cuda:1}
 %global _enable_cuda_options --use_cuda --cuda_home=/usr/local/cuda-%{_cuda_version_norm_num} --cudnn_home=/usr --nvcc_threads 3
+# ONNX Runtime compiles these architectures to machine code only, without PTX.
+# A GPU that none of them covers cannot run the CUDA provider.
 # 75: Tesla T4
 # 80: Ampere A100
-# 89: Ada Lovelace L40 / L40S
-%global _enable_cuda_extra_defines CMAKE_CUDA_ARCHITECTURES="75;80;89" CMAKE_CUDA_FLAGS="--std c++20 --jobserver"
+# 89: Ada Lovelace L4 / L40 / L40S
+# 120: Blackwell RTX PRO 4500 / RTX PRO 6000
+%global _enable_cuda_extra_defines CMAKE_CUDA_ARCHITECTURES="75;80;89;120" CMAKE_CUDA_FLAGS="--std c++20 --jobserver"
 %endif
 
 if [ -f /usr/bin/python3.12 ]; then
