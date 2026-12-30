@@ -1,0 +1,35 @@
+Avoid an allocator shared_ptr copy for tensors in preallocated buffers
+
+ExecutionFrame::AllocateTensorWithPreAllocateBufferHelper copied the
+allocator's shared_ptr only to read its memory info. Threads that run
+the same session then update one atomic reference count for each such
+tensor. This is expensive for models with many small nodes.
+
+Look up the allocator by reference instead. The session keeps the
+allocator alive, and the tensor copies the memory info.
+
+Other paths still copy the shared_ptr, such as tensors that own their
+buffer and kernels that request a scratch allocator.
+
+Upstream status: not submitted yet.
+
+diff --git a/onnxruntime/core/framework/execution_frame.cc b/onnxruntime/core/framework/execution_frame.cc
+index c271502..a867f0a 100644
+--- a/onnxruntime/core/framework/execution_frame.cc
++++ b/onnxruntime/core/framework/execution_frame.cc
+@@ -716,7 +716,14 @@ Status ExecutionFrame::AllocateTensorWithPreAllocateBufferHelper(OrtValue& ort_v
+                                                                  MLDataType element_type,
+                                                                  const OrtDevice& location,
+                                                                  const TensorShape& shape) {
+-  Tensor::InitOrtValue(element_type, shape, pBuffer, GetAllocator(location)->Info(), ort_value, 0L);
++  // Look up the allocator by reference, because GetAllocator() returns a shared_ptr copy.
++  // Concurrent runs share the allocator, so its atomic reference count becomes a contention point.
++  // The tensor does not own pBuffer, so it needs only the allocator's memory info.
++  const auto& allocators = session_state_.GetAllocators();
++  const auto it = allocators.find(location);
++  ORT_RETURN_IF(it == allocators.end() || !it->second, "Failed to get allocator for ", location.ToString());
++
++  Tensor::InitOrtValue(element_type, shape, pBuffer, it->second->Info(), ort_value, 0L);
+   return Status::OK();
+ }
+ 
